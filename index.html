@@ -486,6 +486,35 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
 @media(max-width:480px){#items li{grid-template-columns:56px minmax(0,1fr) auto 28px;gap:6px}#items li .tag{max-width:56px;font-size:12px;padding-left:6px;padding-right:6px}#items li .amt{font-size:14px}
 .fx li{grid-template-columns:14px 38px minmax(0,1fr) auto 50px;gap:6px}.fx li>:nth-child(5):not(.tag):not(.am){display:none}.fx .am{font-size:13.5px}}
 @media(max-width:380px){.fold span{font-size:11.5px}}
+
+.awrap,#acBody{max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.acat{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);width:max-content;margin:0 auto}
+.acat button{height:34px;min-width:96px;padding:0 18px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.acat button.on{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.hinfo{border:1px solid var(--line)}
+.hhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}.hhd h2{margin:0}
+.hbg{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:1px 10px 0;border-radius:7px;background:var(--card);font-size:12.5px;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap}
+.hbg.g{background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g)}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.hchips span{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:1px 12px 0;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700;line-height:1}
+.hrow{display:grid;grid-template-columns:56px 1fr;gap:7px 10px;margin:0;font-size:14px;align-items:center}
+.hrow dt{color:var(--mute);font-weight:700;font-size:13px}.hrow dd{margin:0;min-width:0}
+.hfacts{align-items:start}.hfacts dd{line-height:1.5}
+.hlhd{display:flex;align-items:center;justify-content:space-between;padding:0 4px}.hlhd h3{margin:0}
+.hlhd .add{height:36px;padding:0 16px}
+.hlist{display:flex;flex-direction:column;gap:12px}
+.hcard header{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.hcard.hout{opacity:.5}
+.hst{margin-left:auto;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:0 8px}
+.hdel{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 2px}
+.hdel:hover{background:var(--card)}
+.hin{width:100%;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:3px 6px;margin-left:-7px;outline:none}
+.hin:hover{border-color:var(--line)}.hin:focus{border-color:var(--g);background:var(--paper)}
+.hprice{font-size:20px;font-weight:900;margin:0 0 8px -7px}
+.hdesc{font-size:13px;color:var(--mute);margin:8px 0 10px -7px}
+.htel{display:flex;align-items:center;gap:6px}.htel .hin{flex:1;min-width:0}
+.hcall{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:1px 10px 0;border-radius:7px;background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g);font-size:13px;font-weight:700;line-height:1;text-decoration:none}
+.hmemo{min-height:44px;font-size:14px}
 </style>
 </head>
 <body>
@@ -500,7 +529,7 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
     <div class="brand"><div class="boxes" aria-label="DIARY"><span class="c">D</span><span class="c">I</span><span class="c">A</span><span class="c">R</span><span class="c">Y</span></div></div>
     <div class="hr"><div class="sync" id="sync">이 브라우저에 저장</div><button class="tb c" id="login" hidden>구글 로그인</button><div class="mode" id="mode"><button class="c" data-m="day" aria-label="낮 모드" title="낮"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button><button class="c" data-m="night" aria-label="밤 모드" title="밤"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" transform="translate(.34 -.34)"/></svg></button></div></div>
   </div>
-  <nav class="tabs" id="tabs"><a class="c" href="#home">홈</a><a class="c" href="#calendar">캘린더</a><a class="c" href="#money">가계부</a><a class="c" href="#media">미디어</a><a class="c" href="#note">메모</a><a class="c" href="#stats">통계</a></nav>
+  <nav class="tabs" id="tabs"><a class="c" href="#home">홈</a><a class="c" href="#calendar">캘린더</a><a class="c" href="#money">가계부</a><a class="c" href="#media">미디어</a><a class="c" href="#note">메모</a><a class="c" href="#academy">학원</a><a class="c" href="#stats">통계</a></nav>
 
   <main class="page" data-p="home">
   <div class="grid">
@@ -689,6 +718,12 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
     <div class="nlist" id="nList"></div>
   </div>
 </main>
+<main class="page" data-p="academy" hidden>
+  <div class="awrap">
+    <div class="acat" id="acCats"><button type="button" class="c on" data-ac="house">부동산</button></div>
+    <div id="acBody"></div>
+  </div>
+</main>
 <main class="page" data-p="stats" hidden>
     <div class="navrow"><button class="ib c mprev" aria-label="이전 달"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(.75 0)"/></svg></button><h2 id="sTitle" style="margin:0;font-size:22px"></h2><button class="ib c mnext" aria-label="다음 달"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.75 0)"/></svg></button></div>
     <div class="kpis" id="kpis"></div>
@@ -751,7 +786,7 @@ const norm=()=>{if(!S.cats||!Array.isArray(S.cats.out))S.cats={out:[...CATS.out]
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const timers={};
 function save(k,now){lsSave();if(!col)return;clearTimeout(timers[k]);const go=()=>{try{
- if(k==='settings'){col.doc(k).set({lv:S.lv,links:S.links,fixed:S.fixed,tags:S.tags,cats:S.cats,events:S.events||[],pin:S.pin||null});return}
+ if(k==='settings'){col.doc(k).set({lv:S.lv,links:S.links,fixed:S.fixed,tags:S.tags,cats:S.cats,events:S.events||[],pin:S.pin||null,academy:S.academy||null});return}
  if(k==='comm'){col.doc(k).set({list:S.comm});return}
  const v=S.days[k];if(!has(v))col.doc(k).delete();else col.doc(k).set(v)}catch(e){}};
  now?go():timers[k]=setTimeout(go,700)}
@@ -932,7 +967,7 @@ function renderLcal(){const tk=K(new Date());let to=0,ti=0;const mk=ymOf(vm),las
  $('#mTot').innerHTML=`<span>지출 <b class="amt out">${won(to)}</b></span><span>수입 <b class="amt in">${won(ti)}</b></span>`}
 $('#lcal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.k);if(innerWidth<1080)document.querySelector('[data-p="money"] .cal2').scrollIntoView({behavior:'smooth',block:'start'})});
 
-function renderAll(remote){renderSacts();renderNote();renderMedia();renderSns();renderCycle();renderLcal();renderTstat();if(dk&&!$('#dlg').hidden)renderDlg(true);renderFixed();renderComm();renderMini();renderBig();renderDay(remote);renderStats();renderLinks();renderHome();renderMList()}
+function renderAll(remote){acRender();renderSacts();renderNote();renderMedia();renderSns();renderCycle();renderLcal();renderTstat();if(dk&&!$('#dlg').hidden)renderDlg(true);renderFixed();renderComm();renderMini();renderBig();renderDay(remote);renderStats();renderLinks();renderHome();renderMList()}
 
 const pick=k=>{sel=k;const d=new Date(k+'T00:00');if(d.getMonth()!==vm.getMonth()||d.getFullYear()!==vm.getFullYear())vm=new Date(d.getFullYear(),d.getMonth(),1);renderAll()};
 const mv=n=>{vm=new Date(vm.getFullYear(),vm.getMonth()+n,1);renderMini();renderBig();renderCycle();renderStats();renderMList();renderComm();renderFixed();renderTstat();renderLcal()};
@@ -954,7 +989,64 @@ $('#lkF').addEventListener('submit',async e=>{e.preventDefault();const a=$('#lkI
 $('#pDot').addEventListener('click',()=>{lkTo='cycle';openLock()});$('#sDot').addEventListener('click',()=>{lkTo='sns';openLock()});
 document.addEventListener('click',e=>{if(e.target.closest('.pvlock')){unlk=false;location.hash='#home'}});
 $('#pPw').addEventListener('click',()=>openLock('set'));
-function route(){let p=['home','calendar','money','cycle','media','note','sns','stats'].includes(location.hash.slice(1))?location.hash.slice(1):'home';const PV=p==='cycle'||p==='sns';if(PV&&!unlk){lkTo=p;p='home';history.replaceState(null,'','#home');openLock()}if(!PV)unlk=false;else{try{localStorage.setItem('gyul_pv',p)}catch(e){}}document.querySelectorAll('.page').forEach(m=>m.hidden=m.dataset.p!==p);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p))}
+
+function acData(){
+  if(S.academy&&S.academy.house)return S.academy;
+  S.academy={house:{memo:'',list:[
+    {id:'h1',type:'59A',deal:'월세',price:'1억 / 100만',floor:'중층 (몇 층인지 문의)',dir:'남동향',move:'2027.03.02 (협의 가능)',agent:'꿀벌디아이엘부동산',tel:'010-2829-3889',desc:'트인 고층뷰 · 커뮤니티 편리한 동 · 에어컨 4대 — 15층 넘을 수 있음',st:'연락 전',memo:''},
+    {id:'h2',type:'59B',deal:'월세',price:'1억 4,000 / 80만',floor:'중층 (몇 층인지 문의)',dir:'남동향',move:'2027.03 하순',agent:'롯데캐슬자이공인중개사',tel:'010-4920-2870',desc:'타워형 · 전실 에어컨 · 주방 스타일업 · 같은 집 전세 4억도 있음',st:'연락 전',memo:''}
+  ]}};
+  return S.academy;
+}
+function acRender(){
+  const box=document.getElementById('acBody');if(!box)return;
+  if(box.contains(document.activeElement)&&box.childElementCount)return;
+  const H=acData().house,E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ST=['연락 전','문의함','보러 감','보류','탈락'];
+  const inp=(it,f,cls)=>`<input class="hin ${cls||''}" data-id="${it.id}" data-f="${f}" value="${E(it[f])}" placeholder="-">`;
+  const cards=H.list.map(it=>`<article class="ncard hcard${it.st==='탈락'?' hout':''}">
+    <header><span class="hbg g">${E(it.type)}</span><span class="hbg">${E(it.deal)}</span>
+      <select class="hst" data-id="${it.id}" data-f="st">${ST.map(o=>`<option${o===it.st?' selected':''}>${o}</option>`).join('')}</select>
+      <button type="button" class="hdel" data-del="${it.id}" aria-label="매물 삭제" title="삭제">×</button></header>
+    ${inp(it,'price','hprice')}
+    <dl class="hrow">
+      <dt>층</dt><dd>${inp(it,'floor')}</dd>
+      <dt>방향</dt><dd>${inp(it,'dir')}</dd>
+      <dt>입주</dt><dd>${inp(it,'move')}</dd>
+      <dt>중개</dt><dd class="htel">${inp(it,'agent')}<a href="tel:${E(it.tel).replace(/-/g,'')}" class="hcall">${E(it.tel)||'전화'}</a></dd>
+    </dl>
+    ${inp(it,'desc','hdesc')}
+    <textarea class="nta hmemo" data-id="${it.id}" data-f="memo" rows="1" placeholder="통화 내용, 정확한 층, 보러 갈 날짜 메모">${E(it.memo)}</textarea>
+  </article>`).join('');
+  box.innerHTML=`<section class="card paper hinfo">
+      <div class="hhd"><h2>대연디아이엘 205동</h2><span class="hbg g">59A · 59B</span></div>
+      <div class="hchips"><span>5~15층</span><span>전세 · 월세</span><span>보증금 3억 5천 미만</span></div>
+      <dl class="hrow hfacts">
+        <dt>구조</dt><dd>59A 판상형 · 59B 타워형 · 전용 59㎡(25평) · 방 3 · 욕실 2</dd>
+        <dt>동</dt><dd>35층 · 저층 1~11층 · 중층 12~23층쯤 (정확한 층은 문의)</dd>
+        <dt>일정</dt><dd>사전점검 2027.1.9~1.11 · 입주 2027.3.2~5.31</dd>
+        <dt>뺀 매물</dt><dd>3억 5천 이상 전세 — 3.5억(해든 010-4155-9142) · 3.7억(초롱 010-9279-8756) · 4억(황제·꿀벌·롯데캐슬자이)</dd>
+      </dl>
+    </section>
+    <div class="hlhd"><h3>매물 ${H.list.length}개</h3><button type="button" class="add c" id="hAdd">매물 추가</button></div>
+    <div class="hlist">${cards||'<p class="nempty">매물이 없어요</p>'}</div>
+    <section class="card paper"><h3>메모</h3><textarea class="nta" id="hMemo" rows="3" placeholder="자유 메모">${E(H.memo)}</textarea></section>`;
+  box.querySelectorAll('textarea').forEach(acGrow);
+}
+function acGrow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
+function acBind(){
+  const box=document.getElementById('acBody');if(!box||box.dataset.b)return;box.dataset.b=1;
+  const find=id=>acData().house.list.find(x=>x.id===id);
+  box.addEventListener('input',e=>{const t=e.target;if(t.id==='hMemo'){acData().house.memo=t.value;acGrow(t);save('settings');return}
+    const it=t.dataset.id&&find(t.dataset.id);if(!it)return;it[t.dataset.f]=t.value;if(t.tagName==='TEXTAREA')acGrow(t);save('settings')});
+  box.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('hst')){t.blur();acRender()}});
+  box.addEventListener('click',e=>{
+    if(e.target.closest('#hAdd')){acData().house.list.push({id:'h'+Date.now(),type:'59A',deal:'월세',price:'',floor:'',dir:'',move:'',agent:'',tel:'',desc:'',st:'연락 전',memo:''});save('settings',1);acRender();return}
+    const d=e.target.closest('[data-del]');if(d){const L=acData().house.list,i=L.findIndex(x=>x.id===d.dataset.del);if(i>-1){L.splice(i,1);save('settings',1);acRender()}}
+  });
+}
+acBind();
+function route(){let p=['home','calendar','money','cycle','media','note','sns','stats','academy'].includes(location.hash.slice(1))?location.hash.slice(1):'home';const PV=p==='cycle'||p==='sns';if(PV&&!unlk){lkTo=p;p='home';history.replaceState(null,'','#home');openLock()}if(!PV)unlk=false;else{try{localStorage.setItem('gyul_pv',p)}catch(e){}}document.querySelectorAll('.page').forEach(m=>m.hidden=m.dataset.p!==p);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));if(p==='academy')acRender()}
 window.addEventListener('hashchange',route);route();
 $('#goToday').onclick=()=>pick(K(new Date()));
 $('#moods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=day(sel);v.mood=v.mood===b.dataset.m?'':b.dataset.m;save(sel,1);renderAll()});
@@ -1250,7 +1342,7 @@ const docsOf=s=>{const a=s?.docs||(Array.isArray(s)?s:[]);return a.map(d=>({id:d
   try{const [ds,ms]=await Promise.all([base.collection('days').get(),base.collection('meta').get()]);
    col={doc:k=>({set:v=>ref(uid,k).set(v).catch(()=>setSync('저장 실패 — 다시 시도해 주세요')),delete:()=>ref(uid,k).delete().catch(()=>{})})};
    if(ds.empty&&ms.empty){for(const k in S.days)save(k,1);save('settings',1);save('comm',1)}
-   else{const LD=S.days,LC=S.comm||[],LT=S.tags,LK=S.cats,LE=S.events||[];const d={};ds.forEach(x=>d[x.id]=x.data());const up=[];for(const k in LD)if(!d[k]&&has(LD[k])){d[k]=LD[k];up.push(k)}S.days=d;ms.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];S.lv=v.lv;if(Array.isArray(v.fixed))S.fixed=v.fixed;if(Array.isArray(v.tags))S.tags=v.tags;if(v.cats&&Array.isArray(v.cats.out))S.cats=v.cats;if(Array.isArray(v.events))S.events=v.events;if(v.pin)S.pin=v.pin}if(x.id==='comm')S.comm=v.list||[]});let ch=norm();up.forEach(k=>save(k,1));const ids=new Set(S.comm.map(c=>c.id)),addC=LC.filter(c=>!ids.has(c.id));if(addC.length){S.comm=S.comm.concat(addC);save('comm',1)}LE.forEach(ev=>{if(!S.events.some(x=>x.id===ev.id)){S.events.push(ev);ch=true}});(LT||[]).forEach(t=>{if(!S.tags.some(x=>x.id===t.id)){S.tags.push(t);ch=true}});if(LK)['out','in'].forEach(t=>(LK[t]||[]).forEach(c=>{if(!S.cats[t].includes(c)){S.cats[t].push(c);ch=true}}));if(ch)save('settings',1);lsSave();renderAll(true)}
+   else{const LD=S.days,LC=S.comm||[],LT=S.tags,LK=S.cats,LE=S.events||[];const d={};ds.forEach(x=>d[x.id]=x.data());const up=[];for(const k in LD)if(!d[k]&&has(LD[k])){d[k]=LD[k];up.push(k)}S.days=d;ms.forEach(x=>{const v=x.data();if(x.id==='settings'){S.links=v.links||[];S.lv=v.lv;if(Array.isArray(v.fixed))S.fixed=v.fixed;if(Array.isArray(v.tags))S.tags=v.tags;if(v.cats&&Array.isArray(v.cats.out))S.cats=v.cats;if(Array.isArray(v.events))S.events=v.events;if(v.pin)S.pin=v.pin;if(v.academy&&v.academy.house)S.academy=v.academy}if(x.id==='comm')S.comm=v.list||[]});let ch=norm();up.forEach(k=>save(k,1));const ids=new Set(S.comm.map(c=>c.id)),addC=LC.filter(c=>!ids.has(c.id));if(addC.length){S.comm=S.comm.concat(addC);save('comm',1)}LE.forEach(ev=>{if(!S.events.some(x=>x.id===ev.id)){S.events.push(ev);ch=true}});(LT||[]).forEach(t=>{if(!S.tags.some(x=>x.id===t.id)){S.tags.push(t);ch=true}});if(LK)['out','in'].forEach(t=>(LK[t]||[]).forEach(c=>{if(!S.cats[t].includes(c)){S.cats[t].push(c);ch=true}}));if(ch)save('settings',1);lsSave();renderAll(true)}
    try{mcol=base.collection('media');const mq=await mcol.get();const cm={};mq.forEach(x=>cm[x.id]=x.data());MD.forEach(m=>{if(!cm[m.id]){cm[m.id]=m;mcol.doc(m.id).set(m).catch(()=>{})}});MD=Object.values(cm);mls();renderMedia();
     unsub.push(mcol.onSnapshot(sn=>{if(sn.metadata.hasPendingWrites)return;const a=[];sn.forEach(x=>a.push(x.data()));MD=a;mls();renderMedia()}))}catch(e){mcol=null}
    try{pcol=base.collection('posts');const pq=await pcol.get();const cp={};let cprof=null;pq.forEach(x=>{if(x.id==='_profile')cprof=x.data();else cp[x.id]=x.data()});PS.forEach(p=>{if(!cp[p.id]){cp[p.id]=p;pcol.doc(p.id).set(p).catch(()=>{})}});PS=Object.values(cp);if(cprof)SP={...SP,...cprof};else pcol.doc('_profile').set(SP).catch(()=>{});pls();renderSns();
