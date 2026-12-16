@@ -515,6 +515,11 @@ html:not(.day) .hk small,html:not(.day) .kpi small,html:not(.day) .kpi em{color:
 .htel{display:flex;align-items:center;gap:6px}.htel .hin{flex:1;min-width:0}
 .hcall{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:1px 10px 0;border-radius:7px;background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g);font-size:13px;font-weight:700;line-height:1;text-decoration:none}
 .hmemo{min-height:44px;font-size:14px}
+.hbrk{border-top:1px solid var(--line);margin:4px 0 10px;padding-top:10px}.hbrk>b{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.hbr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.hbr:last-child{border-bottom:0}
+.hbn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hbn span{font-size:14px;font-weight:700}.hbn small{font-size:12.5px;color:var(--mute);line-height:1.4}
+.hnot{flex:none;font-size:12.5px;color:var(--mute)}
+.hnote{font-size:12.5px;color:var(--mute);margin:10px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -991,11 +996,36 @@ document.addEventListener('click',e=>{if(e.target.closest('.pvlock')){unlk=false
 $('#pPw').addEventListener('click',()=>openLock('set'));
 
 function acData(){
-  if(S.academy&&S.academy.house)return S.academy;
-  S.academy={house:{memo:'',list:[
-    {id:'h1',type:'59A',deal:'월세',price:'1억 / 100만',floor:'중층 (몇 층인지 문의)',dir:'남동향',move:'2027.03.02 (협의 가능)',agent:'꿀벌디아이엘부동산',tel:'010-2829-3889',desc:'트인 고층뷰 · 커뮤니티 편리한 동 · 에어컨 4대 — 15층 넘을 수 있음',st:'연락 전',memo:''},
-    {id:'h2',type:'59B',deal:'월세',price:'1억 4,000 / 80만',floor:'중층 (몇 층인지 문의)',dir:'남동향',move:'2027.03 하순',agent:'롯데캐슬자이공인중개사',tel:'010-4920-2870',desc:'타워형 · 전실 에어컨 · 주방 스타일업 · 같은 집 전세 4억도 있음',st:'연락 전',memo:''}
-  ]}};
+  if(!S.academy||!S.academy.house)S.academy={house:{memo:'',list:[{id:'h2',type:'59B',deal:'월세',price:'1억 4,000 / 80만',floor:'중층 (몇 층인지 문의)',dir:'남동향',move:'2027.03 하순',agent:'롯데캐슬자이공인중개사',tel:'010-4920-2870',desc:'타워형 · 전실 에어컨 · 주방 스타일업 · 같은 집 전세 4억도 있음 (직방)',st:'연락 전',memo:''}],v:1}};
+  const H=S.academy.house;
+  if((H.v||1)<2){
+    const B=(name,tel,price,date,note)=>({name,tel,price,date,note});
+    const NEW=[
+      {id:'n1',type:'59B',deal:'월세',price:'1억 2,000 / 90만',floor:'중층 (중/35)',dir:'남동향',move:'',agent:'중개사 3곳',tel:'',desc:'네이버 확인매물 2026.12.15 · 타워형 · 전실 에어컨 · 주방 스타일업 · 정원뷰',st:'연락 전',memo:'',brokers:[
+        B('하이써밋부동산중개사무소','','1억 2,000 / 90','12.15','59B 세련된 타워 · 에어컨 전실 · 주방 스타일업'),
+        B('더해링턴공인중개사사무소','','1억 2,000 / 90','12.11','전실 에어컨 · 주방 스타일업 · 예쁜 정원뷰'),
+        B('디아이엘최고공인중개사사무소','','1억 2,000 / 90','12.10','타워형 · 에어컨 4대 · 주방 스타일업 · 초록 정원뷰')]},
+      {id:'n2',type:'59A',deal:'월세',price:'1억 / 120만',floor:'중층 (중/35)',dir:'남동향',move:'',agent:'디아이엘최고공인중개사사무소',tel:'',desc:'네이버 확인매물 2026.12.15 · 판상형 · 전실 에어컨 · 주방 스타일업 · 커뮤니티 이용 편리',st:'연락 전',memo:'',brokers:[]},
+      {id:'n3',type:'59A',deal:'월세',price:'1억 / 100만 ~ 1억 / 120만',floor:'고층 (고/35) — 15층 넘을 가능성 큼',dir:'남동향',move:'',agent:'중개사 6곳',tel:'',desc:'네이버 확인매물 2026.12.14 · 트인 고층뷰 · 전실 에어컨',st:'연락 전',memo:'',brokers:[
+        B('조조디아이엘부동산중개사무소','','1억 / 120','12.14','합리적 월세 · 신혼부부 추천'),
+        B('꿀벌디아이엘부동산중개사무소','010-2829-3889','1억 / 100','12.02','59A · 트인 고층뷰 · 커뮤니티 편리한 동 · 에어컨 4대'),
+        B('복디아이엘부동산중개사무소','','1억 / 100','12.01','초·중학교 인접 동 · 버스정류장 · 커뮤니티 근접'),
+        B('현대공인중개사사무소','','1억 / 100','11.30',''),
+        B('황금디아이엘부동산공인중개사사무소','010-4983-1909','1억 / 100','11.20','신혼부부 추천 · 전실 에어컨 · 고층뷰 · 햇살 가득'),
+        B('민충기연공인중개사사무소','010-4431-4422','1억 / 100','11.17','고층 · 커뮤니티 가까운 동')]},
+      {id:'n4',type:'59A',deal:'월세',price:'5,000 / 160만',floor:'고층 (고/35) — 15층 넘을 가능성 큼',dir:'남동향',move:'',agent:'중개사 3곳',tel:'',desc:'네이버 확인매물 2026.12.10 · 초역세권 · 트인 개방감 · 에어컨 전실',st:'연락 전',memo:'',brokers:[
+        B('힐스금빛공인중개사사무소','010-3087-9933','5,000 / 160','12.10','초역세권 · 생활권 편리 · 탁 트인 개방감'),
+        B('디아이엘코끼리부동산중개사무소','','5,000 / 160','12.01','2단지 59A · 수영장 이용 편리 · 탄성줄눈 · 에어컨 4대'),
+        B('신세계공인중개사사무소','010-3005-7434','5,000 / 160','11.25','에어컨 전실 · 붙박이장 · 식기세척기')]},
+      {id:'n5',type:'59A',deal:'월세',price:'4,000 / 160만 ~ 5,000 / 160만',floor:'고층 (고/35) — 15층 넘을 가능성 큼',dir:'남동향',move:'',agent:'중개사 2곳',tel:'',desc:'네이버 등록 2026.12.09 · 커뮤니티·수영장 이용 편리 · 거실 초록뷰',st:'연락 전',memo:'',brokers:[
+        B('디아이엘코끼리부동산중개사무소','','4,000 / 160','12.09','수영장 이용 편리 · 탄성줄눈 · 에어컨 4대 · 식기세척기'),
+        B('힐스금빛공인중개사사무소','010-3087-9933','5,000 / 160','12.02','초역세권 · 탁 트인 개방감 · 거실 초록뷰')]}
+    ];
+    const old=H.list.find(x=>x.id==='h1');if(old&&!old.memo&&old.st==='연락 전')H.list.splice(H.list.indexOf(old),1);
+    const h2=H.list.find(x=>x.id==='h2');const rest=H.list.filter(x=>x.id!=='h2');
+    H.list=[...NEW.filter(n=>!rest.some(x=>x.id===n.id)).slice(0,2),...(h2?[h2]:[]),...rest,...NEW.filter(n=>!rest.some(x=>x.id===n.id)).slice(2)];
+    H.v=2;setTimeout(()=>save('settings',1),0);
+  }
   return S.academy;
 }
 function acRender(){
@@ -1003,7 +1033,9 @@ function acRender(){
   if(box.contains(document.activeElement)&&box.childElementCount)return;
   const H=acData().house,E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ST=['연락 전','문의함','보러 감','보류','탈락'];
+  const call=(tel,lab)=>tel?`<a href="tel:${E(tel).replace(/-/g,'')}" class="hcall">${E(lab||tel)}</a>`:'<span class="hnot">번호 미확인</span>';
   const inp=(it,f,cls)=>`<input class="hin ${cls||''}" data-id="${it.id}" data-f="${f}" value="${E(it[f])}" placeholder="-">`;
+  const brk=it=>(it.brokers||[]).length?`<div class="hbrk"><b>등록 중개사 ${it.brokers.length}곳</b>${it.brokers.map(b=>`<div class="hbr"><div class="hbn"><span>${E(b.name)}</span><small>${E(b.price)} · ${E(b.date)}${b.note?' · '+E(b.note):''}</small></div>${call(b.tel)}</div>`).join('')}</div>`:'';
   const cards=H.list.map(it=>`<article class="ncard hcard${it.st==='탈락'?' hout':''}">
     <header><span class="hbg g">${E(it.type)}</span><span class="hbg">${E(it.deal)}</span>
       <select class="hst" data-id="${it.id}" data-f="st">${ST.map(o=>`<option${o===it.st?' selected':''}>${o}</option>`).join('')}</select>
@@ -1013,26 +1045,30 @@ function acRender(){
       <dt>층</dt><dd>${inp(it,'floor')}</dd>
       <dt>방향</dt><dd>${inp(it,'dir')}</dd>
       <dt>입주</dt><dd>${inp(it,'move')}</dd>
-      <dt>중개</dt><dd class="htel">${inp(it,'agent')}<a href="tel:${E(it.tel).replace(/-/g,'')}" class="hcall">${E(it.tel)||'전화'}</a></dd>
+      <dt>중개</dt><dd class="htel">${inp(it,'agent')}${(it.brokers||[]).length?'':call(it.tel)}</dd>
     </dl>
     ${inp(it,'desc','hdesc')}
+    ${brk(it)}
     <textarea class="nta hmemo" data-id="${it.id}" data-f="memo" rows="1" placeholder="통화 내용, 정확한 층, 보러 갈 날짜 메모">${E(it.memo)}</textarea>
   </article>`).join('');
+  const AG=[['꿀벌디아이엘부동산','010-2829-3889','못골역 4번 출구 E/V 앞 · 사무실 051-638-3889'],['황금디아이엘부동산','010-4983-1909',''],['민충기연공인중개사','010-4431-4422',''],['힐스금빛공인중개사','010-3087-9933',''],['신세계공인중개사','010-3005-7434',''],['롯데캐슬자이공인중개사','010-4920-2870',''],['초롱부동산','010-9279-8756','2단지 상가'],['하늘부동산','010-8342-4009','1단지 현장 앞 · 사무실 051-637-4989'],['해든디아이엘공인중개사','010-4155-9142',''],['황제부동산','010-7742-1070',''],['디아이엘오름공인중개사','010-7545-6515',''],['명품부동산','010-7684-6684',''],['금천공인중개사','010-3951-2748',''],['하이써밋부동산','',''],['더해링턴공인중개사','',''],['디아이엘최고공인중개사','',''],['조조디아이엘부동산','',''],['복디아이엘부동산','',''],['현대공인중개사','',''],['디아이엘코끼리부동산','','']];
   box.innerHTML=`<section class="card paper hinfo">
       <div class="hhd"><h2>대연디아이엘 205동</h2><span class="hbg g">59A · 59B</span></div>
       <div class="hchips"><span>5~15층</span><span>전세 · 월세</span><span>보증금 3억 5천 미만</span></div>
       <dl class="hrow hfacts">
         <dt>구조</dt><dd>59A 판상형 · 59B 타워형 · 전용 59㎡(25평) · 방 3 · 욕실 2</dd>
-        <dt>동</dt><dd>35층 · 저층 1~11층 · 중층 12~23층쯤 (정확한 층은 문의)</dd>
+        <dt>동</dt><dd>35층 · 저층 1~11층 · 중층 12~23층쯤 · 고층 24층~ (정확한 층은 문의)</dd>
         <dt>일정</dt><dd>사전점검 2027.1.9~1.11 · 입주 2027.3.2~5.31</dd>
         <dt>뺀 매물</dt><dd>3억 5천 이상 전세 — 3.5억(해든 010-4155-9142) · 3.7억(초롱 010-9279-8756) · 4억(황제·꿀벌·롯데캐슬자이)</dd>
       </dl>
     </section>
     <div class="hlhd"><h3>매물 ${H.list.length}개</h3><button type="button" class="add c" id="hAdd">매물 추가</button></div>
     <div class="hlist">${cards||'<p class="nempty">매물이 없어요</p>'}</div>
+    <section class="card paper"><h3>중개사 연락처</h3><div class="hags">${AG.map(a=>`<div class="hbr"><div class="hbn"><span>${E(a[0])}</span>${a[2]?`<small>${E(a[2])}</small>`:''}</div>${call(a[1])}</div>`).join('')}</div><p class="hnote">번호 미확인 사무소는 새로 문을 연 곳이라 검색으로 안 나와요 — 네이버 매물의 중개사 정보에서 확인해 주세요.</p></section>
     <section class="card paper"><h3>메모</h3><textarea class="nta" id="hMemo" rows="3" placeholder="자유 메모">${E(H.memo)}</textarea></section>`;
   box.querySelectorAll('textarea').forEach(acGrow);
 }
+
 function acGrow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
 function acBind(){
   const box=document.getElementById('acBody');if(!box||box.dataset.b)return;box.dataset.b=1;
